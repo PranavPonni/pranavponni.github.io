@@ -627,6 +627,25 @@ main {
   margin-bottom: 20px;
 }
 
+.research-current-work + .research-current-work {
+  margin-top: 28px;
+}
+
+.research-demo {
+  margin: 26px 0 0;
+}
+
+.research-demo video {
+  height: auto;
+}
+
+.research-demo figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
 .research-kicker {
   display: inline-block;
   padding: 7px 9px;
