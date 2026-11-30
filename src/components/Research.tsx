@@ -13,7 +13,6 @@ const mediaItems = [
 
 const mediaVideoMp4Src = `${process.env.PUBLIC_URL}/tasa%20short.mp4`;
 const mediaVideoMovSrc = `${process.env.PUBLIC_URL}/tasa%20short.mov`;
-const mtasaObjectsSrc = `${process.env.PUBLIC_URL}/mtasa-objects.png`;
 
 function Research() {
   return (
@@ -71,19 +70,6 @@ function Research() {
                 <a href={`${process.env.PUBLIC_URL}/mtasa-demo.mp4`}>Download the M-TaSA demo</a>
               </video>
               <figcaption>Three-minute demo: rugby rotation, sheet extraction, bolt-head turning, and small-bolt turning.</figcaption>
-            </figure>
-            <figure className="research-current-figure">
-              <a
-                href={mtasaObjectsSrc}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Open the M-TaSA object overview at full size"
-              >
-                <img
-                  src={mtasaObjectsSrc}
-                  alt="Thirteen objects used in the current M-TaSA work"
-                />
-              </a>
             </figure>
           </section>
 
