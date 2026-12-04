@@ -36,6 +36,7 @@ const conferencePapers: Publication[] = [
     authors:
       "Pranav Ponnivalavan, Satoshi Funabashi, Alexander Schmitz, Tetsuya Ogata, Shigeki Sugano",
     status: "Under Review — IEEE Transactions on Robotics (T-RO)",
+    links: [{ label: "arXiv", href: "https://arxiv.org/abs/2612.00827" }],
   },
   {
     title:

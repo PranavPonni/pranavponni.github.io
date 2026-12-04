@@ -639,6 +639,53 @@ main {
   height: auto;
 }
 
+.research-demo-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.research-demo-pair video,
+.research-hands-panel {
+  width: 100%;
+  aspect-ratio: 1500 / 874;
+}
+
+.research-demo-pair video {
+  object-fit: contain;
+}
+
+// Show the eight-hand panel from the original figure, matching the supplied crop.
+.research-hands-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.research-hands-panel img {
+  position: absolute;
+  top: -21.0526%;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.research-demo-compact {
+  width: 85%;
+  margin-inline: auto;
+}
+
+@media (max-width: 680px) {
+  .research-demo-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .research-demo-compact {
+    width: 100%;
+  }
+}
+
 .research-demo figcaption {
   margin-top: 12px;
   color: var(--muted);

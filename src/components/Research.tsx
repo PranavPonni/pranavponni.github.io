@@ -35,15 +35,29 @@ function Research() {
               turn these goals into joint commands through motor babbling. Simulation
               experiments span 11 hands and 22 objects, including five unseen hands.
             </p>
-            <figure className="research-demo">
-              <video controls playsInline preload="none"
-                poster={`${process.env.PUBLIC_URL}/cross-embodiment-poster.jpg`}
-                aria-label="Cross-embodiment zero-shot grasping demonstration">
-                <source src={`${process.env.PUBLIC_URL}/cross-embodiment-wuji.mp4`} type="video/mp4" />
-                <a href={`${process.env.PUBLIC_URL}/cross-embodiment-wuji.mp4`}>Download the grasping demo</a>
-              </video>
-              <figcaption>Zero-shot transfer: Wuji grasps 10 unseen objects in simulation with a frozen policy after motor babbling.</figcaption>
-            </figure>
+            <div className="research-demo-pair">
+              <figure className="research-demo">
+                <video controls playsInline preload="none"
+                  poster={`${process.env.PUBLIC_URL}/cross-embodiment-poster.jpg`}
+                  aria-label="Cross-embodiment zero-shot grasping demonstration">
+                  <source src={`${process.env.PUBLIC_URL}/cross-embodiment-wuji.mp4`} type="video/mp4" />
+                  <a href={`${process.env.PUBLIC_URL}/cross-embodiment-wuji.mp4`}>Download the grasping demo</a>
+                </video>
+                <figcaption>Zero-shot transfer: Wuji grasps 10 unseen objects in simulation with a frozen policy after motor babbling.</figcaption>
+              </figure>
+              <figure className="research-demo">
+                <div className="research-hands-panel">
+                  <img
+                    src={`${process.env.PUBLIC_URL}/cross-embodiment-hands.png`}
+                    alt="Training hands Allegro, Sharpa, Schunk, and Tesollo 5F; zero-shot transfer to LEAP, Wuji, and Inspire; few-shot transfer to Shadow."
+                    loading="lazy"
+                    width="1500"
+                    height="1500"
+                  />
+                </div>
+                <figcaption>One policy across training hands and new hands, with zero-shot and few-shot transfer.</figcaption>
+              </figure>
+            </div>
           </section>
 
           <section className="research-current-work" aria-labelledby="mtasa-title">
@@ -62,7 +76,17 @@ function Research() {
               Across 13 objects, success rises from 46% to 70%, and from 41% to 64%
               on unseen objects.
             </p>
-            <figure className="research-demo">
+            <div className="research-media-grid">
+              <a
+                className="research-media-card"
+                href="https://arxiv.org/abs/2612.00827"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <h3>Main paper (arXiv)</h3>
+              </a>
+            </div>
+            <figure className="research-demo research-demo-compact">
               <video controls playsInline preload="none"
                 poster={`${process.env.PUBLIC_URL}/mtasa-poster.jpg`}
                 aria-label="M-TaSA multi-finger manipulation demonstration">

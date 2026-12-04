@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, within } from '@testing-library/react';
 import App from './App';
 
 beforeEach(() => window.history.replaceState({}, '', '/'));
@@ -62,7 +62,8 @@ test('publications links TaSA to its IEEE Xplore paper', () => {
 test('publications links PACT Hand to its arXiv paper', () => {
   window.history.replaceState({}, '', '/publications.html');
   render(<App />);
-  expect(screen.getByRole('link', { name: /arXiv/ })).toHaveAttribute(
+  const pactEntry = screen.getByText(/^PACT: Posture-Aligned/).closest('li')!;
+  expect(within(pactEntry).getByRole('link', { name: /arXiv/ })).toHaveAttribute(
     'href',
     'https://arxiv.org/pdf/2610.18443',
   );
