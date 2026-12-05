@@ -32,7 +32,7 @@ type Publication = {
 const conferencePapers: Publication[] = [
   {
     title:
-      "M-TaSA: Learning Multi-Finger Self-Touch for Sensory Attenuation in Dexterous Manipulation",
+      "M-TaSA: Two-Phased Deep Predictive Learning of Multi-Fingertip Tactile Sensory Attenuation for In-Hand Grasp and Manipulation",
     authors:
       "Pranav Ponnivalavan, Satoshi Funabashi, Alexander Schmitz, Tetsuya Ogata, Shigeki Sugano",
     status: "Under Review — IEEE Transactions on Robotics (T-RO)",

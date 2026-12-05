@@ -27,7 +27,7 @@ function Research() {
               <span className="research-review-status">Cross-embodiment · In progress</span>
             </div>
             <h2 id="cross-embodiment-title">
-              Cross-Embodiment Grasping with Morphology-Aware Opposition Space
+              Morphology Aware Opposition-Space for Kinematic-Regulated Grasping Across Robot Hands
             </h2>
             <p>
               One grasping policy, different robot hands. A shared opposition space
@@ -66,7 +66,7 @@ function Research() {
               <span className="research-review-status">(Under review at IEEE T-RO)</span>
             </div>
             <h2 id="mtasa-title">
-              M-TaSA: Multi-Fingertip Tactile Sensory Attenuation for In-Hand
+              M-TaSA: Two-Phased Deep Predictive Learning of Multi-Fingertip Tactile Sensory Attenuation for In-Hand
               Grasp and Manipulation
             </h2>
             <p>
