@@ -76,10 +76,16 @@ const printProjects = [
 
 const dataGloveVideos = [
   {
-    title: "Manus Data Gloves",
+    title: "Sharpa Hand Teleoperation",
+    srcMp4: `${process.env.PUBLIC_URL}/sharpa.mp4`,
+    description:
+      "The Sharpa Hand model mirrors my bare-hand gestures, from closing a fist to extending individual fingers.",
+  },
+  {
+    title: "MANUS Gloves with Allegro Hand V4",
     srcMp4: `${process.env.PUBLIC_URL}/manus.mp4`,
     description:
-      "Currently used for research and controlling Allegro Hand. MANUS's unique precise Quantum tracking technology allows you to capture all kinds of detailed movements.",
+      "I use MANUS gloves to track my finger movements and control the four fingers of the Allegro Hand V4.",
   },
   {
     title: "Haptikos",
@@ -167,10 +173,9 @@ function Project() {
 
         <section className="project">
           <div className="project-header">
-            <h2>Data Gloves</h2>
+            <h2>Data Gloves &amp; Hands</h2>
             <p>
-              Teleoperation glove systems used in research workflows for controlling Allegro Hand
-              with high-fidelity motion capture.
+              I use hand tracking, data gloves, and mechanical controllers to teleoperate robotic hands.
             </p>
           </div>
 
