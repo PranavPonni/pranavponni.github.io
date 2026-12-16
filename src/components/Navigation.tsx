@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import SocialLinks from './SocialLinks';
-const navItems = [['Home', 'index.html'], ['Research', 'research.html'], ['Publications', 'publications.html'], ['Projects', 'projects.html'], ['Photography', 'photography.html']];
+const navItems = [['Home', 'index.html'], ['Research', 'research.html'], ['Publications', 'publications.html'], ['Projects', 'projects.html'], ['3D Printing', '3d-printing.html'], ['Photography', 'photography.html']];
 function Navigation({ currentPage }: { currentPage: string }) {
   const [open, setOpen] = useState(false);
   return (

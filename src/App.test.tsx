@@ -27,6 +27,7 @@ test('home shows the updated biography and visit with advisor links', () => {
 test.each([
   ['/research.html', 'Research'],
   ['/publications.html', 'Research Publications'],
+  ['/3d-printing.html', '3D Printing'],
   ['/projects.html', 'Projects'],
   ['/photography.html', 'Travels in Light and Shadow'],
 ])('direct navigation to %s renders only the requested page', (path, title) => {
@@ -114,4 +115,16 @@ test.each(['/experience.html', '/missing.html'])('removed or unknown page %s off
   render(<App />);
   expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: /Return home/ })).toHaveAttribute('href', '/');
+});
+
+test('3D Printing has its own navigation link, build videos and jig downloads', () => {
+  window.history.replaceState({}, '', '/3d-printing.html');
+  render(<App />);
+  expect(screen.getByRole('link', { name: '3D Printing' })).toHaveAttribute('aria-current', 'page');
+  expect(screen.getByLabelText('The Green Goblin demonstration').querySelector('source')).toHaveAttribute('src', '/quad.mp4');
+  for (const name of ['Tool flange', 'Brush jig', 'Scraper jig', 'Buckle jig']) {
+    const article = screen.getByRole('heading', { name }).closest('article')!;
+    expect(within(article).getByRole('link', { name: /STL/ })).toHaveAttribute('download');
+    expect(within(article).getByRole('link', { name: 'View drawing' })).toHaveAttribute('href', expect.stringMatching(/-drawing\.png$/));
+  }
 });

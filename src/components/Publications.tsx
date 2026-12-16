@@ -173,9 +173,6 @@ function Publications() {
     <div className="container" id="publications">
       <section className="publications-container">
         <h1 className="page-title-visually-hidden">Research Publications</h1>
-        <p className="publications-summary">
-          Conference and workshop papers in tactile sensing and dexterous robotic manipulation.
-        </p>
 
         <section className="publication-section" aria-labelledby="conference-papers-heading">
           <h2 id="conference-papers-heading" className="publications-subheading">

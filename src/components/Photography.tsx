@@ -5,7 +5,7 @@ const photos = [
   {
     file: 'distant', title: 'Across the water', place: 'Pearl River Estuary, China · 5 September 2024',
     alt: 'A distant skyline beneath shafts of light breaking through the clouds',
-    settings: '120 mm · f/10 · 1/320 s · ISO 400', featured: true,
+    settings: '120 mm · f/10 · 1/320 s · ISO 400',
     story: 'The towers look almost small enough to sit on the horizon line. I zoomed to 120 mm to bring their outlines into view, then left most of the frame to the break in the clouds above them.',
   },
   {
@@ -83,7 +83,7 @@ const photos = [
   {
     file: 'gorge', title: 'A clearing in the mist', place: 'Hatonosu, Okutama · 20 July 2024',
     alt: 'Two paddlers framed by dense green branches on misty water',
-    settings: '46 mm · f/13 · 1/60 s · ISO 400', featured: true,
+    settings: '46 mm · f/13 · 1/60 s · ISO 400',
     story: 'The mist ends just short of the paddlers. I left the branches in the frame so the little patch of white on the water would be the first thing to catch the eye.',
   },
   {
@@ -139,14 +139,14 @@ export default function Photography() {
       </header>
       <div className="photo-grid">
         {photos.map((photo, i) => (
-          <figure key={photo.file} className={photo.featured ? 'featured' : ''}>
+          <figure key={photo.file}>
             <button aria-label={`Enlarge ${photo.title}`} onClick={() => {
               setIndex(i);
               viewer.current?.showModal();
             }}>
               <img src={source(photo.file) + '.webp'}
                 srcSet={`${source(photo.file)}-small.webp 840w, ${source(photo.file)}.webp ${photo.portrait ? 1280 : 1920}w`}
-                sizes={`(max-width: 760px) 100vw, ${photo.featured ? 'min(70vw, 860px)' : 'min(48vw, 584px)'}`}
+                sizes="(max-width: 760px) min(92vw, 500px), min(46vw, 500px)"
                 width={photo.portrait ? 1280 : 1920} height={photo.portrait ? 1920 : 1280}
                 loading={i ? 'lazy' : 'eager'} alt={photo.alt} />
             </button>

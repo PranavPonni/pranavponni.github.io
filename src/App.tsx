@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Main, Research, Publications, Project, Navigation, Footer } from './components';
 import './index.scss';
+import Printing from './components/Printing';
 import Photography from './components/Photography';
 
 const pages: Record<string, { title: string; component: React.ReactNode }> = {
@@ -8,6 +9,7 @@ const pages: Record<string, { title: string; component: React.ReactNode }> = {
   'research.html': { title: 'Research', component: <Research /> },
   'publications.html': { title: 'Publications', component: <Publications /> },
   'photography.html': { title: 'Travels in Light and Shadow', component: <Photography /> },
+  '3d-printing.html': { title: '3D Printing', component: <Printing /> },
   'projects.html': { title: 'Projects', component: <Project /> },
 };
 function App() {

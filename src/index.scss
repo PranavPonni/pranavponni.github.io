@@ -555,7 +555,7 @@ main {
 #research,
 #publications,
 #experience,
-#projects,
+:is(#projects, #printing),
 .not-found {
   position: relative;
   min-height: 75vh;
@@ -795,8 +795,7 @@ main {
   letter-spacing: -0.035em;
 }
 
-.research-video-copy p,
-.publications-summary {
+.research-video-copy p {
   color: var(--muted);
 }
 
@@ -862,13 +861,6 @@ iframe {
 }
 
 /* Publications */
-.publications-summary {
-  max-width: 720px;
-  margin: 0 0 48px;
-  font-weight: 300;
-  font-size: 18px;
-}
-
 .publication-section + .publication-section,
 .publications-media {
   margin-top: 68px;
@@ -876,6 +868,10 @@ iframe {
 
 .publications-subheading {
   margin-bottom: 24px;
+}
+
+.publications-subheading,
+.photography h1 {
   font-weight: 400;
   font-size: 32px;
   letter-spacing: -0.045em;
@@ -1041,6 +1037,7 @@ iframe {
   border-bottom: 2px solid var(--line);
 }
 
+.project-header h1,
 .project-header h2 {
   margin-bottom: 12px;
   font-weight: 400;
@@ -1057,16 +1054,10 @@ iframe {
 }
 
 .work-video-grid,
-.project-series-grid,
-.project-print-grid {
+.project-series-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
-}
-
-.project-print-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
 }
 
 .project-media-card {
@@ -1115,24 +1106,6 @@ iframe {
   padding: 6px 8px;
   color: var(--ink);
   background: var(--signal);
-}
-
-.project-print-video {
-  display: block;
-  aspect-ratio: 9 / 16;
-  background: #050505;
-}
-
-.project-print-video video {
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  max-height: none;
-  object-fit: cover;
-}
-
-.project-print-card:nth-child(2) .project-print-video video {
-  object-position: 68% center;
 }
 
 /* Legacy experience styles, kept coherent if the section is restored. */
@@ -1422,7 +1395,7 @@ iframe {
   #research,
   #publications,
   #experience,
-  #projects,
+  :is(#projects, #printing),
   .not-found {
     padding-top: 42px;
   }
@@ -1447,10 +1420,6 @@ iframe {
   .work-video-grid,
   .project-series-grid {
     grid-template-columns: 1fr;
-  }
-
-  .project-print-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1559,7 +1528,7 @@ iframe {
   #research,
   #publications,
   #experience,
-  #projects,
+  :is(#projects, #printing),
   .not-found {
     padding: 38px 20px 58px;
   }
@@ -1583,8 +1552,7 @@ iframe {
   }
 
   .research-media-grid,
-  .publications-media-grid,
-  .project-print-grid {
+  .publications-media-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1603,7 +1571,8 @@ iframe {
     margin-top: 54px;
   }
 
-  .publications-subheading {
+  .publications-subheading,
+  .photography h1 {
     font-size: 27px;
   }
 

@@ -53,27 +53,6 @@ const mechatronicsProject = {
     "An Arduino-based, zero-budget, remote-controlled 2-axis robot arm for sorting packages by size. It was designed as both a practical sorting prototype and an accessible DIY starter platform for students learning torque limits, axis control, and load calculations, and it was selected as 1 of the 2 best projects out of 15 in Mechatronics Laboratory Advanced.",
 };
 
-const printProjects = [
-  {
-    title: "Time in Hand",
-    srcMp4: `${process.env.PUBLIC_URL}/hand.mp4`,
-    srcMov: `${process.env.PUBLIC_URL}/hand.mov`,
-    description: "Self-designed and printed working clock built in the shape of a hand.",
-  },
-  {
-    title: "The Green Goblin",
-    srcMp4: `${process.env.PUBLIC_URL}/quad.mp4`,
-    srcMov: `${process.env.PUBLIC_URL}/quad.mov`,
-    description: "Self-designed and printed quadrupod prototype exploring motion and mechanical character.",
-  },
-  {
-    title: "Smart Pot",
-    srcMp4: `${process.env.PUBLIC_URL}/smart-pot-h2o-stand.mp4`,
-    srcMov: `${process.env.PUBLIC_URL}/smart-pot-h2o-stand.mov`,
-    description: "Smart Pot with H2O monitoring + Stationary Stand",
-  },
-];
-
 const dataGloveVideos = [
   {
     title: "Allegro Hand + uSkin Fingertip Sensing GUI",
@@ -232,29 +211,6 @@ function Project() {
                   </p>
                 ) : null}
                 <p>{video.description}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="project" id="three-d-prints">
-          <div className="project-header">
-            <h2>3D Prints</h2>
-            <p>Personal design-and-print builds focused on character, motion, and functional mechanical form.</p>
-          </div>
-
-          <div className="project-print-grid">
-            {printProjects.map((project) => (
-              <article key={project.title} className="project-media-card project-print-card">
-                <div className="project-local-video project-print-video">
-                  <video autoPlay muted loop controls playsInline preload="auto">
-                    <source src={project.srcMp4} type="video/mp4" />
-                    <source src={project.srcMov} type="video/quicktime" />
-                    Your browser does not support the embedded video player.
-                  </video>
-                </div>
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
               </article>
             ))}
           </div>
