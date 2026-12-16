@@ -28,7 +28,7 @@ test.each([
   ['/research.html', 'Research'],
   ['/publications.html', 'Research Publications'],
   ['/projects.html', 'Projects'],
-  ['/photography.html', 'Photography'],
+  ['/photography.html', 'Travels in Light and Shadow'],
 ])('direct navigation to %s renders only the requested page', (path, title) => {
   window.history.replaceState({}, '', path);
   render(<App />);

@@ -7,7 +7,7 @@ const pages: Record<string, { title: string; component: React.ReactNode }> = {
   'index.html': { title: 'Home', component: <Main /> },
   'research.html': { title: 'Research', component: <Research /> },
   'publications.html': { title: 'Publications', component: <Publications /> },
-  'photography.html': { title: 'Photography', component: <Photography /> },
+  'photography.html': { title: 'Travels in Light and Shadow', component: <Photography /> },
   'projects.html': { title: 'Projects', component: <Project /> },
 };
 function App() {
