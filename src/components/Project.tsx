@@ -76,6 +76,12 @@ const printProjects = [
 
 const dataGloveVideos = [
   {
+    title: "Allegro Hand + uSkin Fingertip Sensing GUI",
+    srcMp4: `${process.env.PUBLIC_URL}/allegro-uskin.mp4`,
+    description:
+      "The GUI shows tactile readings from uSkin sensors on the Allegro Hand so I can see which fingertips are touching an object.",
+  },
+  {
     title: "Sharpa Hand Teleoperation",
     srcMp4: `${process.env.PUBLIC_URL}/sharpa.mp4`,
     description:
@@ -150,29 +156,6 @@ function Project() {
       <div className="projects-grid">
         <section className="project">
           <div className="project-header">
-            <h2>Work</h2>
-          </div>
-
-          <div className="work-video-grid work-video-grid-square">
-            {workSeries.map((video) => (
-              <article key={`${video.group}-${video.title}`} className="project-media-card work-video-card">
-                <div className="project-local-video work-local-video">
-                  <video autoPlay muted loop controls playsInline preload="auto">
-                    <source src={video.srcMp4} type="video/mp4" />
-                    <source src={video.srcMov} type="video/quicktime" />
-                    Your browser does not support the embedded video player.
-                  </video>
-                </div>
-                <span className="work-video-group">{video.group}</span>
-                <h3>{video.title}</h3>
-                <p>{video.description}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="project">
-          <div className="project-header">
             <h2>Data Gloves &amp; Hands</h2>
             <p>
               I use hand tracking, data gloves, and mechanical controllers to teleoperate robotic hands.
@@ -188,6 +171,29 @@ function Project() {
                     Your browser does not support the embedded video player.
                   </video>
                 </div>
+                <h3>{video.title}</h3>
+                <p>{video.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="project">
+          <div className="project-header">
+            <h2>Work</h2>
+          </div>
+
+          <div className="work-video-grid work-video-grid-square">
+            {workSeries.map((video) => (
+              <article key={`${video.group}-${video.title}`} className="project-media-card work-video-card">
+                <div className="project-local-video work-local-video">
+                  <video autoPlay muted loop controls playsInline preload="auto">
+                    <source src={video.srcMp4} type="video/mp4" />
+                    <source src={video.srcMov} type="video/quicktime" />
+                    Your browser does not support the embedded video player.
+                  </video>
+                </div>
+                <span className="work-video-group">{video.group}</span>
                 <h3>{video.title}</h3>
                 <p>{video.description}</p>
               </article>

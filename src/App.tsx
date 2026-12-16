@@ -1,11 +1,13 @@
 import React, { useEffect } from 'react';
 import { Main, Research, Publications, Project, Navigation, Footer } from './components';
 import './index.scss';
+import Photography from './components/Photography';
 
 const pages: Record<string, { title: string; component: React.ReactNode }> = {
   'index.html': { title: 'Home', component: <Main /> },
   'research.html': { title: 'Research', component: <Research /> },
   'publications.html': { title: 'Publications', component: <Publications /> },
+  'photography.html': { title: 'Photography', component: <Photography /> },
   'projects.html': { title: 'Projects', component: <Project /> },
 };
 function App() {
