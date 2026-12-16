@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, fireEvent, within } from '@testing-library/react';
+import { render, screen, fireEvent, within, waitFor } from '@testing-library/react';
 import App from './App';
 
 beforeEach(() => window.history.replaceState({}, '', '/'));
@@ -129,14 +129,30 @@ test('3D Printing has its own navigation link, build videos and jig downloads', 
   }
 });
 
-test('gallery groups all photographs by orientation', () => {
+test('the slideshow cycles through one orientation at a time and remembers both positions', () => {
   window.history.replaceState({}, '', '/photography.html');
   render(<App />);
   for (const [name, count] of [['Landscape', 14], ['Portrait', 8]] as const) {
+    fireEvent.click(screen.getByRole('button', { name }));
     const group = within(screen.getByRole('region', { name }));
-    expect(group.getAllByRole('img')).toHaveLength(count);
-    expect(group.getAllByRole('heading', { level: 3 })).toHaveLength(count);
+    const titles = new Set();
+    const first = group.getByRole('img').getAttribute('alt');
+    for (let i = 0; i < count; i++) {
+      expect(screen.getAllByRole('img')).toHaveLength(1);
+      titles.add(group.getByRole('heading').textContent);
+      fireEvent.click(group.getByRole('button', { name: 'Next photo' }));
+    }
+    expect(titles.size).toBe(count);
+    expect(group.getByRole('img')).toHaveAttribute('alt', first);
+    fireEvent.keyDown(window, { key: 'ArrowLeft' });
+    expect(group.getByRole('img')).not.toHaveAttribute('alt', first);
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    expect(group.getByRole('img')).toHaveAttribute('alt', first);
+    fireEvent.click(group.getByRole('button', { name: 'Previous photo' }));
   }
+  fireEvent.click(screen.getByRole('button', { name: 'Landscape' }));
+  expect(screen.getByRole('heading', { name: 'Daylight underground' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Enlarge Daylight underground' })).toBeInTheDocument();
 });
 
 test('each personal print has its own rotation, render and CAD downloads', () => {
@@ -150,4 +166,33 @@ test('each personal print has its own rotation, render and CAD downloads', () =>
       expect(card.getByRole('link', { name: 'Download ' + format })).toHaveAttribute('download');
     }
   }
+});
+
+test.each(['/research.html', '/projects.html', '/3d-printing.html'])('videos on %s request muted inline autoplay', path => {
+  window.history.replaceState({}, '', path);
+  const { container } = render(<App />);
+  const videos = container.querySelectorAll('video');
+  expect(videos.length).toBeGreaterThan(0);
+  videos.forEach(video => {
+    expect(video.autoplay && video.muted && video.playsInline && video.controls).toBe(true);
+  });
+  container.querySelectorAll('iframe').forEach(frame => {
+    const params = new URL(frame.src).searchParams;
+    expect(params.get('autoplay')).toBe('1');
+    expect(params.get('mute')).toBe('1');
+    expect(frame.getAttribute('allow')).toContain('autoplay');
+  });
+});
+
+test('jig rotations autoplay only while expanded', async () => {
+  window.history.replaceState({}, '', '/3d-printing.html');
+  render(<App />);
+  const toggle = screen.getAllByText('360° CAD view', { selector: 'summary' })[0];
+  const label = 'Tool flange CAD rotation';
+  expect(screen.queryByLabelText(label)).toBeNull();
+  fireEvent.click(toggle);
+  const video = await screen.findByLabelText<HTMLVideoElement>(label);
+  expect(video.autoplay && video.muted && video.playsInline).toBe(true);
+  fireEvent.click(toggle);
+  await waitFor(() => expect(screen.queryByLabelText(label)).toBeNull());
 });

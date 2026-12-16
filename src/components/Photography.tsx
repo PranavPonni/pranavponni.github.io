@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import '../assets/styles/Photography.scss';
 
 const collection = [
@@ -140,58 +140,80 @@ const sections = [
   { title: 'Landscape', photos: collection.filter(photo => !photo.portrait) },
   { title: 'Portrait', photos: collection.filter(photo => photo.portrait) },
 ];
-const photos = sections.flatMap(section => section.photos);
-
-const source = (file: string) => `${process.env.PUBLIC_URL}/photography/${file}`;
 
 export default function Photography() {
   const viewer = useRef<HTMLDialogElement>(null);
-  const [index, setIndex] = useState(0);
-  const current = photos[index];
-  const move = (step: number) => setIndex(i => (i + step + photos.length) % photos.length);
+  const [section, setSection] = useState(0);
+  const [positions, setPositions] = useState(() => sections.map(() => 0));
+  const { title, photos } = sections[section];
+  const photo = photos[positions[section]];
+  const src = `${process.env.PUBLIC_URL}/photography/${photo.file}`;
+
+  const move = useCallback((step: number) => {
+    setPositions(previous => previous.map((position, i) =>
+      i === section ? (position + step + photos.length) % photos.length : position
+    ));
+  }, [section, photos.length]);
+
+  useEffect(() => {
+    function navigate(event: KeyboardEvent) {
+      if (event.altKey || event.metaKey || event.ctrlKey || event.defaultPrevented) return;
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      move(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+    window.addEventListener('keydown', navigate);
+    return () => window.removeEventListener('keydown', navigate);
+  }, [move]);
+
+  const arrows = (
+    <>
+      <button className="slide-arrow previous" aria-label="Previous photo" onClick={() => move(-1)}>←</button>
+      <button className="slide-arrow next" aria-label="Next photo" onClick={() => move(1)}>→</button>
+    </>
+  );
 
   return (
     <section className="photography">
       <header className="project-header">
         <h1>Travels in Light and Shadow</h1>
       </header>
-      {sections.map(section => (
-        <section key={section.title} aria-label={section.title}>
-          <h2>{section.title}</h2>
-          <div className="photo-grid">
-            {section.photos.map(photo => (
-              <figure key={photo.file}>
-                <button aria-label={`Enlarge ${photo.title}`} onClick={() => {
-                  setIndex(photos.indexOf(photo));
-                  viewer.current?.showModal();
-                }}>
-                  <img src={source(photo.file) + '.webp'}
-                    srcSet={`${source(photo.file)}-small.webp 840w, ${source(photo.file)}.webp ${photo.portrait ? 1280 : 1920}w`}
-                    sizes="(max-width: 760px) min(92vw, 500px), min(46vw, 500px)"
-                    width={photo.portrait ? 1280 : 1920} height={photo.portrait ? 1920 : photo.wide ? 1080 : 1280}
-                    loading={photo === photos[0] ? 'eager' : 'lazy'} alt={photo.alt} />
-                </button>
-                <figcaption>
-                  <h3>{photo.title}</h3>
-                  <span>{photo.place}</span>
-                  <p>{photo.story}</p>
-                  <small>{photo.settings}</small>
-                </figcaption>
-              </figure>
-            ))}
+      <div className="photo-switch" role="group" aria-label="Photo orientation">
+        {sections.map(({ title }, i) => (
+          <button key={title} aria-pressed={section === i} onClick={() => setSection(i)}>{title}</button>
+        ))}
+      </div>
+      <section aria-label={title} aria-roledescription="slideshow">
+        <figure>
+          <div className="slide-stage">
+            {arrows}
+            <button className="slide-preview" aria-label={`Enlarge ${photo.title}`} onClick={() => viewer.current?.showModal()}>
+              <img src={src + '.webp'} alt={photo.alt}
+                srcSet={`${src}-small.webp 840w, ${src}.webp ${photo.portrait ? 1280 : 1920}w`}
+                sizes={photo.portrait ? 'min(90vw, 44svh)' : 'min(90vw, 1000px)'} />
+              <span aria-hidden="true">⤢</span>
+            </button>
           </div>
-        </section>
-      ))}
-      <dialog ref={viewer} aria-label="Photograph viewer" onKeyDown={event => {
-        if (event.key === 'ArrowLeft') move(-1);
-        if (event.key === 'ArrowRight') move(1);
-      }}>
-        <img src={source(current.file) + '.webp'} alt={current.alt} />
-        <div>
-          <button onClick={() => move(-1)}>← Previous</button>
-          <span aria-live="polite">{current.title}<br /><small>{current.place}</small></span>
-          <button onClick={() => move(1)}>Next →</button>
-          <button onClick={() => viewer.current?.close()}>Close ×</button>
+          <figcaption>
+            <div aria-live="polite" aria-atomic="true">
+              <h2>{photo.title}</h2>
+              <span>{photo.place}</span>
+            </div>
+            <div>
+              <p>{photo.story}</p>
+              <small>{photo.settings}</small>
+            </div>
+          </figcaption>
+        </figure>
+      </section>
+      <dialog ref={viewer} aria-label={title + ' slideshow'}>
+        <button className="close-slide" onClick={() => viewer.current?.close()}>Close ×</button>
+        <div className="slide-stage">
+          {arrows}
+          <img src={src + '.webp'} alt={photo.alt} />
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          {photo.title}<br /><small>{photo.place}</small>
         </div>
       </dialog>
     </section>

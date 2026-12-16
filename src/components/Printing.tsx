@@ -37,6 +37,20 @@ const jigs = [
 
 const assets = process.env.PUBLIC_URL + '/printing/';
 
+function JigRotation({ file, title }: { file: string; title: string }) {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <details onToggle={event => setOpen(event.currentTarget.open)}>
+      <summary>360° CAD view</summary>
+      {open && (
+        <video className="rotation" poster={assets + file + '-render.webp'}
+          aria-label={title + ' CAD rotation'} src={assets + file + '-360.mp4'}
+          autoPlay muted loop controls playsInline />
+      )}
+    </details>
+  );
+}
+
 export default function Printing() {
   return (
     <div id="printing" className="projects-grid">
@@ -49,7 +63,7 @@ export default function Printing() {
               <p>{description}</p>
               <div className={render ? 'print-media' : 'print-media wide-demo'}>
                 <figure>
-                  <video poster={assets + file + '.jpg'} aria-label={title + ' demonstration'} controls muted loop playsInline preload="metadata">
+                  <video poster={assets + file + '.jpg'} aria-label={title + ' demonstration'} autoPlay muted loop controls playsInline>
                     <source src={process.env.PUBLIC_URL + '/' + file + '.mp4'} type="video/mp4" />
                     <source src={process.env.PUBLIC_URL + '/' + file + '.mov'} type="video/quicktime" />
                   </video>
@@ -57,7 +71,7 @@ export default function Printing() {
                 </figure>
                 <figure>
                   <video className="rotation" aria-label={title + ' CAD rotation'} src={assets + model + '-360.mp4'}
-                    poster={assets + model + '-render.webp'} controls muted loop playsInline preload="none" />
+                    poster={assets + model + '-render.webp'} autoPlay muted loop controls playsInline />
                   <figcaption>360° CAD view</figcaption>
                 </figure>
                 {render && (
@@ -80,7 +94,7 @@ export default function Printing() {
       </section>
       <section>
         <header className="project-header">
-          <h2>TCS internship · Robot tool jigs</h2>
+          <h2>Robot Tool Jigs</h2>
           <p>I designed these jigs in Fusion 360 and printed them to study how contact forces change as a UR5e robot performs different tasks.</p>
         </header>
         <div className="project-series-grid">
@@ -92,10 +106,7 @@ export default function Printing() {
               </div>
               <h3>{title}</h3>
               <p>{description}</p>
-              <details>
-                <summary>360° CAD view</summary>
-                <video className="rotation" poster={assets + file + '-render.webp'} aria-label={title + ' CAD rotation'} src={assets + file + '-360.mp4'} controls muted loop playsInline preload="none" />
-              </details>
+              <JigRotation file={file} title={title} />
               <div className="jig-files">
                 <a href={assets + file + '-drawing.png'}>View drawing</a>
                 <a href={assets + file + '.stl'} download>{file === 'flange' ? 'STL v5' : 'Download STL'}</a>

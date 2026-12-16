@@ -37,7 +37,7 @@ function Research() {
             </p>
             <div className="research-demo-pair">
               <figure className="research-demo">
-                <video controls playsInline preload="none"
+                <video autoPlay muted controls playsInline
                   poster={`${process.env.PUBLIC_URL}/cross-embodiment-poster.jpg`}
                   aria-label="Cross-embodiment zero-shot grasping demonstration">
                   <source src={`${process.env.PUBLIC_URL}/cross-embodiment-wuji.mp4`} type="video/mp4" />
@@ -87,7 +87,7 @@ function Research() {
               </a>
             </div>
             <figure className="research-demo research-demo-compact">
-              <video controls playsInline preload="none"
+              <video autoPlay muted controls playsInline
                 poster={`${process.env.PUBLIC_URL}/mtasa-poster.jpg`}
                 aria-label="M-TaSA multi-finger manipulation demonstration">
                 <source src={`${process.env.PUBLIC_URL}/mtasa-demo.mp4`} type="video/mp4" />
