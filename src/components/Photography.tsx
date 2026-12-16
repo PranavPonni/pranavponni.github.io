@@ -125,13 +125,13 @@ const collection = [
   {
     file: 'bali', title: 'The shape of a wave', place: 'Bali, Indonesia · December 2025',
     alt: 'White surf curves around a dark beach below green cliffs in Bali',
-    settings: '16 mm · f/3.5 · 1/1250 s · ISO 320', wide: true,
+    settings: '16 mm · f/3.5 · 1/1250 s · ISO 320',
     story: 'From the cliff, I could see the same curve in the beach and in the line of breaking waves. At 16 mm I could fit both arcs in, right down to the leaves at my feet.',
   },
   {
     file: 'batu-caves', title: 'Daylight underground', place: 'Batu Caves, Selangor, Malaysia · December 2025',
     alt: 'A brightly lit temple and steps leading to daylight inside Batu Caves',
-    settings: '16 mm · f/4 · 1/100 s · ISO 1000', wide: true,
+    settings: '16 mm · f/4 · 1/100 s · ISO 1000',
     story: 'The patch of daylight on the floor leads straight to the stairs. I tilted the camera up to include the dark ceiling and show the scale of the cavern above the temple.',
   },
 ];
@@ -174,7 +174,7 @@ export default function Photography() {
   );
 
   return (
-    <section className="photography">
+    <section className="photography" data-orientation={photo.portrait ? 'portrait' : 'landscape'}>
       <header className="project-header">
         <h1>Travels in Light and Shadow</h1>
       </header>
@@ -190,7 +190,7 @@ export default function Photography() {
             <button className="slide-preview" aria-label={`Enlarge ${photo.title}`} onClick={() => viewer.current?.showModal()}>
               <img src={src + '.webp'} alt={photo.alt}
                 srcSet={`${src}-small.webp 840w, ${src}.webp ${photo.portrait ? 1280 : 1920}w`}
-                sizes={photo.portrait ? 'min(90vw, 44svh)' : 'min(90vw, 1000px)'} />
+                sizes={photo.portrait ? 'min(92vw, 40svh)' : 'min(92vw, 107svh, 1060px)'} />
               <span aria-hidden="true">⤢</span>
             </button>
           </div>
