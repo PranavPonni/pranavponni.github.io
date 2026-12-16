@@ -868,10 +868,6 @@ iframe {
 
 .publications-subheading {
   margin-bottom: 24px;
-}
-
-.publications-subheading,
-.photography h1 {
   font-weight: 400;
   font-size: 32px;
   letter-spacing: -0.045em;
@@ -1077,14 +1073,17 @@ iframe {
   aspect-ratio: 16 / 9;
 }
 
+.project-media-card h2,
 .project-media-card h3,
-.project-media-card h4 {
+.project-media-card h4,
+.photography h2 {
   margin: 8px 0 12px;
   font-size: 22px;
   letter-spacing: -0.035em;
 }
 
-.project-media-card p {
+.project-media-card p,
+.photography figcaption p {
   margin-bottom: 0;
   color: var(--muted);
   font-size: 15px;
@@ -1571,8 +1570,7 @@ iframe {
     margin-top: 54px;
   }
 
-  .publications-subheading,
-  .photography h1 {
+  .publications-subheading {
     font-size: 27px;
   }
 

@@ -3,15 +3,15 @@ import '../assets/styles/Printing.scss';
 
 const builds = [
   {
-    title: 'The Green Goblin', file: 'quad',
+    title: 'The Green Goblin', file: 'quad', model: 'quad',
     description: 'I designed and printed this four-legged robot to experiment with how the legs move together as it walks.',
   },
   {
-    title: 'Time in Hand', file: 'hand', render: 'handclock',
+    title: 'Time in Hand', file: 'hand', model: 'clock', render: 'handclock',
     description: 'A working wall clock with five printed fingers. The palm doubles as the clock face.',
   },
   {
-    title: 'Smart Pot', file: 'smart-pot-h2o-stand', render: 'pot3',
+    title: 'Smart Pot', file: 'smart-pot-h2o-stand', model: 'pot', render: 'pot3',
     description: 'I combined a planter, water monitor and pen holder in a single print for my desk.',
   },
 ];
@@ -43,16 +43,36 @@ export default function Printing() {
       <section>
         <header className="project-header"><h1>3D Printing</h1></header>
         <div className="print-builds">
-          {builds.map(({ title, file, description, render }) => (
+          {builds.map(({ title, file, model, description, render }) => (
             <article className="project-media-card" key={file}>
               <h2>{title}</h2>
               <p>{description}</p>
-              <div className="print-media">
-                <video poster={assets + file + ".jpg"} aria-label={title + " demonstration"} controls muted loop playsInline preload="metadata">
-                  <source src={process.env.PUBLIC_URL + '/' + file + '.mp4'} type="video/mp4" />
-                  <source src={process.env.PUBLIC_URL + '/' + file + '.mov'} type="video/quicktime" />
-                </video>
-                {render && <img src={assets + render + '.webp'} alt={title + ' design render'} loading="lazy" />}
+              <div className={render ? 'print-media' : 'print-media wide-demo'}>
+                <figure>
+                  <video poster={assets + file + '.jpg'} aria-label={title + ' demonstration'} controls muted loop playsInline preload="metadata">
+                    <source src={process.env.PUBLIC_URL + '/' + file + '.mp4'} type="video/mp4" />
+                    <source src={process.env.PUBLIC_URL + '/' + file + '.mov'} type="video/quicktime" />
+                  </video>
+                  <figcaption>Printed prototype</figcaption>
+                </figure>
+                <figure>
+                  <video className="rotation" aria-label={title + ' CAD rotation'} src={assets + model + '-360.mp4'}
+                    poster={assets + model + '-render.webp'} controls muted loop playsInline preload="none" />
+                  <figcaption>360° CAD view</figcaption>
+                </figure>
+                {render && (
+                  <figure>
+                    <a href={assets + render + '.webp'}>
+                      <img src={assets + render + '.webp'} alt={title + ' design render'} loading="lazy" />
+                    </a>
+                    <figcaption>Design render</figcaption>
+                  </figure>
+                )}
+              </div>
+              <div className="jig-files">
+                <a href={assets + model + '-render.webp'}>View CAD render</a>
+                <a href={assets + model + '.step'} download>Download STEP</a>
+                <a href={assets + model + '.stl'} download>Download STL</a>
               </div>
             </article>
           ))}
@@ -74,7 +94,7 @@ export default function Printing() {
               <p>{description}</p>
               <details>
                 <summary>360° CAD view</summary>
-                <video aria-label={title + ' CAD rotation'} src={assets + file + '-360.mp4'} controls muted loop playsInline preload="none" />
+                <video className="rotation" poster={assets + file + '-render.webp'} aria-label={title + ' CAD rotation'} src={assets + file + '-360.mp4'} controls muted loop playsInline preload="none" />
               </details>
               <div className="jig-files">
                 <a href={assets + file + '-drawing.png'}>View drawing</a>

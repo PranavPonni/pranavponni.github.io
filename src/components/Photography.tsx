@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import '../assets/styles/Photography.scss';
 
-const photos = [
+const collection = [
   {
     file: 'distant', title: 'Across the water', place: 'Pearl River Estuary, China · 5 September 2024',
     alt: 'A distant skyline beneath shafts of light breaking through the clouds',
@@ -122,7 +122,25 @@ const photos = [
     settings: '80 mm · f/5.6 · 1/500 s · ISO 100',
     story: 'From across the field, the crowd becomes a thin line between the yellow flowers and the cherry trees. A few bright jackets still stand out.',
   },
+  {
+    file: 'bali', title: 'The shape of a wave', place: 'Bali, Indonesia · December 2025',
+    alt: 'White surf curves around a dark beach below green cliffs in Bali',
+    settings: '16 mm · f/3.5 · 1/1250 s · ISO 320', wide: true,
+    story: 'From the cliff, I could see the same curve in the beach and in the line of breaking waves. At 16 mm I could fit both arcs in, right down to the leaves at my feet.',
+  },
+  {
+    file: 'batu-caves', title: 'Daylight underground', place: 'Batu Caves, Selangor, Malaysia · December 2025',
+    alt: 'A brightly lit temple and steps leading to daylight inside Batu Caves',
+    settings: '16 mm · f/4 · 1/100 s · ISO 1000', wide: true,
+    story: 'The patch of daylight on the floor leads straight to the stairs. I tilted the camera up to include the dark ceiling and show the scale of the cavern above the temple.',
+  },
 ];
+
+const sections = [
+  { title: 'Landscape', photos: collection.filter(photo => !photo.portrait) },
+  { title: 'Portrait', photos: collection.filter(photo => photo.portrait) },
+];
+const photos = sections.flatMap(section => section.photos);
 
 const source = (file: string) => `${process.env.PUBLIC_URL}/photography/${file}`;
 
@@ -134,31 +152,36 @@ export default function Photography() {
 
   return (
     <section className="photography">
-      <header>
+      <header className="project-header">
         <h1>Travels in Light and Shadow</h1>
       </header>
-      <div className="photo-grid">
-        {photos.map((photo, i) => (
-          <figure key={photo.file}>
-            <button aria-label={`Enlarge ${photo.title}`} onClick={() => {
-              setIndex(i);
-              viewer.current?.showModal();
-            }}>
-              <img src={source(photo.file) + '.webp'}
-                srcSet={`${source(photo.file)}-small.webp 840w, ${source(photo.file)}.webp ${photo.portrait ? 1280 : 1920}w`}
-                sizes="(max-width: 760px) min(92vw, 500px), min(46vw, 500px)"
-                width={photo.portrait ? 1280 : 1920} height={photo.portrait ? 1920 : 1280}
-                loading={i ? 'lazy' : 'eager'} alt={photo.alt} />
-            </button>
-            <figcaption>
-              <h2>{photo.title}</h2>
-              <span>{photo.place}</span>
-              <p>{photo.story}</p>
-              <small>{photo.settings}</small>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
+      {sections.map(section => (
+        <section key={section.title} aria-label={section.title}>
+          <h2>{section.title}</h2>
+          <div className="photo-grid">
+            {section.photos.map(photo => (
+              <figure key={photo.file}>
+                <button aria-label={`Enlarge ${photo.title}`} onClick={() => {
+                  setIndex(photos.indexOf(photo));
+                  viewer.current?.showModal();
+                }}>
+                  <img src={source(photo.file) + '.webp'}
+                    srcSet={`${source(photo.file)}-small.webp 840w, ${source(photo.file)}.webp ${photo.portrait ? 1280 : 1920}w`}
+                    sizes="(max-width: 760px) min(92vw, 500px), min(46vw, 500px)"
+                    width={photo.portrait ? 1280 : 1920} height={photo.portrait ? 1920 : photo.wide ? 1080 : 1280}
+                    loading={photo === photos[0] ? 'eager' : 'lazy'} alt={photo.alt} />
+                </button>
+                <figcaption>
+                  <h3>{photo.title}</h3>
+                  <span>{photo.place}</span>
+                  <p>{photo.story}</p>
+                  <small>{photo.settings}</small>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      ))}
       <dialog ref={viewer} aria-label="Photograph viewer" onKeyDown={event => {
         if (event.key === 'ArrowLeft') move(-1);
         if (event.key === 'ArrowRight') move(1);

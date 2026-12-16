@@ -128,3 +128,26 @@ test('3D Printing has its own navigation link, build videos and jig downloads', 
     expect(within(article).getByRole('link', { name: 'View drawing' })).toHaveAttribute('href', expect.stringMatching(/-drawing\.png$/));
   }
 });
+
+test('gallery groups all photographs by orientation', () => {
+  window.history.replaceState({}, '', '/photography.html');
+  render(<App />);
+  for (const [name, count] of [['Landscape', 14], ['Portrait', 8]] as const) {
+    const group = within(screen.getByRole('region', { name }));
+    expect(group.getAllByRole('img')).toHaveLength(count);
+    expect(group.getAllByRole('heading', { level: 3 })).toHaveLength(count);
+  }
+});
+
+test('each personal print has its own rotation, render and CAD downloads', () => {
+  window.history.replaceState({}, '', '/3d-printing.html');
+  render(<App />);
+  for (const name of ['The Green Goblin', 'Time in Hand', 'Smart Pot']) {
+    const card = within(screen.getByRole('heading', { name }).closest('article')!);
+    expect(card.getByLabelText(name + ' CAD rotation')).toHaveAttribute('controls');
+    expect(card.getByRole('link', { name: 'View CAD render' })).toBeInTheDocument();
+    for (const format of ['STEP', 'STL']) {
+      expect(card.getByRole('link', { name: 'Download ' + format })).toHaveAttribute('download');
+    }
+  }
+});
